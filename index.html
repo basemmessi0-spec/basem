@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL097 Final Exam Arena — Basem Hamada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060913;
+    --bg-elev: rgba(14, 21, 38, 0.72);
+    --bg-card: rgba(16, 24, 44, 0.82);
+    --bg-card-solid: #10182c;
+    --border: rgba(148, 163, 184, 0.14);
+    --border-hi: rgba(45, 212, 191, 0.45);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --teal: #2dd4bf;
+    --cyan: #38bdf8;
+    --violet: #a78bfa;
+    --amber: #fbbf24;
+    --emerald: #34d399;
+    --rose: #fb7185;
+    --radius-lg: 22px;
+    --radius-md: 15px;
+    --radius-sm: 11px;
+    --shadow: 0 22px 60px rgba(0, 0, 0, 0.48);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.55;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Ambient Aurora Background */
+  .aurora {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .aurora::before, .aurora::after, .aurora .orb {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.24;
+  }
+  .aurora::before {
+    width: 560px; height: 560px;
+    background: radial-gradient(circle, #0ea5e9, transparent 65%);
+    top: -180px; left: -140px;
+  }
+  .aurora::after {
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, #7c3aed, transparent 65%);
+    bottom: -160px; right: -120px;
+  }
+  .aurora .orb {
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, #14b8a6, transparent 65%);
+    top: 38%; left: 54%;
+    opacity: 0.14;
+  }
+  .grid-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(circle at 50% 20%, black 35%, transparent 82%);
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 18px 80px;
+  }
+
+  /* Top Navigation Header */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 20px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .monogram {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--teal), var(--cyan) 52%, var(--violet));
+    display: grid;
+    place-items: center;
+    color: #04101d;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.04em;
+    box-shadow: 0 10px 28px rgba(45, 212, 191, 0.35);
+    flex-shrink: 0;
+  }
+  .brand-text .name-en {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #ffffff 0%, #5eead4 48%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+  .brand-text .sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill-course {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(45, 212, 191, 0.14);
+    border: 1px solid rgba(45, 212, 191, 0.35);
+    color: var(--teal);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .timer-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(6, 9, 19, 0.65);
+    border: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--amber);
+  }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .icon-btn:hover {
+    border-color: var(--border-hi);
+    background: rgba(45, 212, 191, 0.1);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  .icon-btn.danger:hover {
+    border-color: rgba(251, 113, 133, 0.5);
+    background: rgba(251, 113, 133, 0.12);
+    color: var(--rose);
+  }
+  .icon-btn.mini {
+    padding: 3px 8px;
+    font-size: 0.72rem;
+    border-radius: 8px;
+  }
+
+  /* Hero Bento Stats */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    backdrop-filter: blur(12px);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .stat-card:hover {
+    border-color: rgba(148, 163, 184, 0.28);
+    transform: translateY(-2px);
+  }
+  .stat-card .label {
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .stat-card .val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-top: 6px;
+    line-height: 1.05;
+  }
+  .stat-card .hint {
+    font-size: 0.75rem;
+    color: var(--dim);
+    margin-top: 4px;
+  }
+  .val-teal { color: var(--teal); }
+  .val-cyan { color: var(--cyan); }
+  .val-violet { color: var(--violet); }
+  .val-amber { color: var(--amber); }
+
+  .progress-rail {
+    width: 100%;
+    height: 6px;
+    background: rgba(148, 163, 184, 0.14);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--cyan), var(--violet));
+    border-radius: 999px;
+    transition: width 0.35s ease;
+    width: 0%;
+  }
+
+  /* Section Headings */
+  .sec-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0 12px;
+  }
+  .sec-title h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.02rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #cbd5e1;
+  }
+
+  /* Exam Selector Grid */
+  .exam-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .exam-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 15px 16px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.2s ease;
+    font-family: inherit;
+    position: relative;
+  }
+  .exam-card:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    transform: translateY(-2px);
+  }
+  .exam-card.active {
+    border-color: var(--teal);
+    background: linear-gradient(145deg, rgba(20, 184, 166, 0.15), rgba(16, 24, 44, 0.92));
+    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.25), 0 14px 30px rgba(20, 184, 166, 0.12);
+  }
+  .exam-card .ec-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .exam-card .ec-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.16);
+    color: var(--violet);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+  }
+  .exam-card.active .ec-badge {
+    background: rgba(45, 212, 191, 0.2);
+    color: var(--teal);
+    border-color: rgba(45, 212, 191, 0.45);
+  }
+  .exam-card .ec-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .exam-card .ec-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+  }
+  .exam-card .ec-meta {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Filter Toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: 18px;
+    backdrop-filter: blur(12px);
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .tab:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+  .tab.active {
+    background: linear-gradient(135deg, var(--teal), var(--cyan));
+    color: #03131b;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(45, 212, 191, 0.25);
+  }
+  .tab.wrong-tab.active {
+    background: linear-gradient(135deg, #fb7185, #f97316);
+    color: #19070a;
+    box-shadow: 0 6px 18px rgba(251, 113, 133, 0.28);
+  }
+  .search-input {
+    background: rgba(6, 9, 19, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    padding: 7px 14px;
+    font-size: 0.82rem;
+    font-family: inherit;
+    min-width: 210px;
+    outline: none;
+    transition: border-color 0.18s ease;
+  }
+  .search-input:focus { border-color: var(--teal); }
+
+  /* Reading Passage Card */
+  .passage-card {
+    background: linear-gradient(155deg, rgba(20, 32, 58, 0.9), rgba(11, 16, 30, 0.92));
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  .passage-card .p-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .passage-card .p-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .passage-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    color: #fff;
+  }
+  .passage-card p {
+    color: #cbd5e1;
+    font-size: 0.94rem;
+    line-height: 1.68;
+    margin-top: 8px;
+  }
+
+  /* Word Bank Strip */
+  .word-bank {
+    background: rgba(167, 139, 250, 0.08);
+    border: 1px dashed rgba(167, 139, 250, 0.42);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .wb-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--violet);
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+  .wb-chip {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    color: #e2e8f0;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .wb-chip:hover {
+    background: rgba(167, 139, 250, 0.22);
+    color: #fff;
+  }
+
+  /* Question Card */
+  .q-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .q-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    backdrop-filter: blur(12px);
+    transition: border-color 0.2s ease;
+  }
+  .q-card.correct { border-color: rgba(52, 211, 153, 0.55); }
+  .q-card.wrong { border-color: rgba(251, 113, 133, 0.55); }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .q-tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #03131b;
+    background: var(--teal);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .q-chip {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .q-chip.sec-reading { color: var(--cyan); border-color: rgba(56,189,248,0.3); }
+  .q-chip.sec-vocab { color: var(--violet); border-color: rgba(167,139,250,0.3); }
+  .q-chip.sec-grammar { color: var(--amber); border-color: rgba(251,191,36,0.3); }
+  .q-chip.sec-writing { color: var(--emerald); border-color: rgba(52,211,153,0.3); }
+
+  .q-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin-bottom: 13px;
+  }
+
+  .opts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    background: rgba(6, 9, 19, 0.56);
+    border: 1px solid var(--border);
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .opt:hover:not(:disabled) {
+    border-color: var(--cyan);
+    background: rgba(56, 189, 248, 0.09);
+  }
+  .opt .key {
+    width: 24px; height: 24px;
+    border-radius: 7px;
+    background: rgba(148, 163, 184, 0.14);
+    display: grid;
+    place-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: #cbd5e1;
+  }
+  .opt.is-correct {
+    border-color: var(--emerald);
+    background: rgba(52, 211, 153, 0.16);
+    color: #ecfdf5;
+  }
+  .opt.is-correct .key { background: var(--emerald); color: #052e1e; }
+  .opt.is-wrong {
+    border-color: var(--rose);
+    background: rgba(251, 113, 133, 0.15);
+    color: #fff1f2;
+  }
+  .opt.is-wrong .key { background: var(--rose); color: #360711; }
+
+  /* Fill-in / Correction input */
+  .input-row {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .ans-input {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(6, 9, 19, 0.72);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: #fff;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+    font-family: inherit;
+    outline: none;
+  }
+  .ans-input:focus { border-color: var(--teal); }
+  .check-btn {
+    background: linear-gradient(135deg, var(--teal), var(--cyan));
+    color: #04131d;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 18px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .check-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+
+  .reveal-btn {
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .reveal-btn:hover { border-color: var(--amber); color: var(--amber); }
+
+  /* Writing Studio */
+  .write-area {
+    width: 100%;
+    min-height: 150px;
+    background: rgba(6, 9, 19, 0.75);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: #f8fafc;
+    padding: 14px;
+    font-size: 0.94rem;
+    font-family: inherit;
+    line-height: 1.65;
+    resize: vertical;
+    outline: none;
+  }
+  .write-area:focus { border-color: var(--emerald); }
+  .write-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 9px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .timeline-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 12px;
+    font-size: 0.85rem;
+  }
+  .timeline-table th, .timeline-table td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .timeline-table th {
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--cyan);
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  /* Feedback Box */
+  .feedback {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+    line-height: 1.5;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok {
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #a7f3d0;
+  }
+  .feedback.no {
+    background: rgba(251, 113, 133, 0.12);
+    border: 1px solid rgba(251, 113, 133, 0.35);
+    color: #fecdd3;
+  }
+  .feedback.info {
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    color: #bae6fd;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 46px 20px;
+    background: var(--bg-card);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    color: var(--muted);
+  }
+  .empty-state h3 {
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 6px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #0f172a;
+    border: 1px solid var(--teal);
+    color: #f8fafc;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  footer {
+    text-align: center;
+    margin-top: 34px;
+    font-size: 0.78rem;
+    color: var(--dim);
+  }
+  footer strong { color: var(--teal); }
+
+  @media (max-width: 900px) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .exam-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .bento { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .exam-grid { grid-template-columns: 1fr; }
+    .opts { grid-template-columns: 1fr; }
+    .topbar { padding: 14px; }
+    .brand-text .name-en { font-size: 1.18rem; }
+    .search-input { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="aurora"><div class="orb"></div></div>
+<div class="grid-overlay"></div>
+
+<div class="wrap">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="monogram">BH</div>
+      <div class="brand-text">
+        <div class="name-en">Basem Hamada</div>
+        <div class="sub">
+          <span class="pill-course">EL097</span>
+          <span>Arab Open University • Final Exam Arena</span>
+        </div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="timer-box" title="Exam Practice Timer">
+        <span id="timerDisplay">120:00</span>
+        <button class="icon-btn mini" id="timerToggle" type="button">Start</button>
+        <button class="icon-btn mini" id="timerReset" type="button">↺</button>
+      </div>
+      <button class="icon-btn" id="soundToggle" type="button">🔊 Sound: On</button>
+      <button class="icon-btn" id="shuffleBtn" type="button">⚡ Quick Mix</button>
+      <button class="icon-btn danger" id="resetBtn" type="button">Reset</button>
+    </div>
+  </header>
+
+  <!-- BENTO STATS -->
+  <section class="bento">
+    <div class="stat-card">
+      <div class="label">Overall Mastery</div>
+      <div class="val val-teal" id="statMastery">0%</div>
+      <div class="hint" id="statAnsweredHint">0 of 0 solved</div>
+      <div class="progress-rail"><div class="progress-fill" id="overallBar"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Accuracy Rate</div>
+      <div class="val val-cyan" id="statAccuracy">0%</div>
+      <div class="hint" id="statScoreHint">0 correct • 0 wrong</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Current Streak</div>
+      <div class="val val-violet" id="statStreak">0</div>
+      <div class="hint" id="statBestHint">Best streak: 0</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Mistakes Queue</div>
+      <div class="val val-amber" id="statWrong">0</div>
+      <div class="hint">Click "Review Mistakes" below</div>
+    </div>
+  </section>
+
+  <!-- EXAM CARDS -->
+  <div class="sec-title">
+    <h2>Select Past Exam Set (6 Complete Finals)</h2>
+  </div>
+  <section class="exam-grid" id="examGrid"></section>
+
+  <!-- FILTER TOOLBAR -->
+  <div class="toolbar">
+    <div class="tabs" id="sectionTabs">
+      <button class="tab active" data-sec="all" type="button">All Sections</button>
+      <button class="tab" data-sec="reading" type="button">Reading</button>
+      <button class="tab" data-sec="vocab" type="button">Vocabulary</button>
+      <button class="tab" data-sec="grammar" type="button">Grammar</button>
+      <button class="tab" data-sec="writing" type="button">Writing</button>
+      <button class="tab wrong-tab" data-sec="wrong" type="button">Review Mistakes</button>
+    </div>
+    <input type="search" class="search-input" id="searchInput" placeholder="Search question or topic…">
+  </div>
+
+  <!-- DYNAMIC CONTENT -->
+  <main id="contentArea"></main>
+
+  <footer>
+    Built exclusively for <strong>Basem Hamada</strong> • EL097 English Orientation Program Practice Hub • Auto-saved locally in your browser
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// =========================================================================
+// EL097 EXAM BANK — Adapted from all 6 uploaded AOU EL097 Final Exam PDFs
+// =========================================================================
+const EXAMS = [
+  { id: 'all', code: 'ALL', title: 'All 6 Final Exams', meta: 'Full combined question bank • Mixed review' },
+  { id: 'f18a', code: 'F18-A', title: 'Fall 2018 — Form A', meta: '15 Nov 2018 • 2 Hours • 50 Marks' },
+  { id: 'f18b', code: 'F18-B', title: 'Fall 2018 — Form B', meta: '15 Nov 2018 • 2 Hours • 50 Marks' },
+  { id: 'f19j', code: 'F19-JAN', title: 'Fall 2018/19 — Jan', meta: '17 Jan 2019 • 2 Hours • 50 Marks' },
+  { id: 's19a', code: 'S19-A', title: 'Spring 2018/19 — Form A', meta: '4 Apr 2019 • 1.5 Hours • 50 Marks' },
+  { id: 's19b', code: 'S19-B', title: 'Spring 2018/19 — Form B', meta: '4 Apr 2019 • 1.5 Hours • 50 Marks' },
+  { id: 'f19d', code: 'F19-DEC', title: 'Fall 2019/20 — Dec', meta: '31 Dec 2019 • 2 Hours • 50 Marks' }
+];
+
+const PASSAGES = {
+  f18a: {
+    title: 'Reading Summary — Best Friends: Tina & Selena',
+    body: 'Tina and Selena are both 13-year-old classmates at a large school near Scotland. They share a desk and both love Arts and PE. Tina excels at tennis, while Selena plays volleyball on the school team. Every morning they wake up at 6:30, and Selena’s father drives them to school at 7:00. Classes run from 7:30 a.m. to 4:00 p.m. They live next door to each other, so after school they study together and walk their dogs. Both mothers are nurses at the same hospital, and both fathers are engineers at different companies. On Mondays, Selena attends violin class and Tina takes piano class. Tina loves Friday most because Selena sleeps over. On weekends, they go to the cinema or have a picnic when weather permits. Tina is an only child, so Selena feels like a sister.'
+  },
+  f18b: {
+    title: 'Reading Summary — Singapore & Morocco',
+    body: 'Singapore is an island city-state in Southeast Asia near the equator that gained independence in 1965. Despite having few natural resources, it built a strong economy and draws tourists for shopping, Singapore Zoo, and man-made beaches. People speak Malay, English, Mandarin, and Tamil. Morocco is a kingdom in North Africa bordered by the Atlantic Ocean, the Mediterranean Sea, Algeria, and Western Sahara. It became independent in 1956, relying on mining and tourism. Top attractions include historic Fez, coastal beaches, and the Sahara Desert. Arabic is the official language, while French is widely used in business.'
+  },
+  f19j: {
+    title: 'Reading Summary — Lily & the Four Seasons',
+    body: 'Lily recently moved from a town that stayed hot year-round to a town with distinct seasons, which she loves most. Winter gets very cold and even snowed once—exciting Lily, who wears gloves, boots, and a scarf. In spring, flowers bloom, trees turn green, and neighbors mow lawns. In summer, Lily wears shorts and sandals, swims at the pool with friends, and her father grills hamburgers while dogs rest in the shade. Autumn (“Fall,” because leaves fall from trees) is her favorite season because of the colorful leaves and Halloween, where she wore a mouse costume last year and plans a fish costume this year.'
+  },
+  s19a: {
+    title: 'Reading Summary — Origin of Dunkin’ Donuts',
+    body: 'William Rosenberg grew up in Boston as one of four children. His father owned a grocery store, and financial trouble forced William to leave school in eighth grade to help out. Through his teenage years, he gained broad food-industry experience across many jobs. Later, running a food truck, he noticed roughly half of his revenue came from coffee and donuts. In 1948, he launched a shop called “Open Kettle” in Quincy, Massachusetts, charging ten cents for coffee and five cents for a donut—considered pricey then, yet very popular. Wanting a catchier name, he watched customers dunk donuts into coffee and renamed it “Dunkin’ Donuts.”'
+  },
+  s19b: {
+    title: 'Reading Summary — Tomas in Vienna',
+    body: 'Tomas is a 13-year-old living in Vienna with his parents and two older sisters, Martina (16) and Betta (19). He enjoys his school located near home. Geography is his favorite and easiest subject, whereas Math is difficult and he dislikes his Math teacher. Tomas is the tallest player on the school basketball team, and his coach thinks he could turn pro someday—playing basketball is the highlight of his day. On weekends, he hangs out with his friends Ralf and Kurt, who are the most important people in his life besides his family.'
+  },
+  f19d: {
+    title: 'Reading Summary — Workplace Benefits of Exercise',
+    body: 'Studies indicate regular exercise helps both employees and companies. Active workers perform better, collaborate more smoothly with colleagues, stay healthier, and visit doctors less frequently. Beyond physical health, exercise benefits the brain: thirty minutes of jogging triggers brain chemicals that lift a person’s mood and boost creative ideas at work. Consequently, many employers install on-site fitness centers because healthier, happier staff benefit the entire organization.'
+  }
+};
+
+const WORD_BANKS = {
+  f18a_v2: ['grass', 'like', 'stadium', 'museum', 'butter', 'airport'],
+  f18a_g3: ['in', 'on', 'at', 'from', 'to'],
+  f18b_v2: ['squash', 'old', 'stadium', 'sandwich', 'drink', 'river'],
+  f18b_g3: ['in', 'on', 'at', 'to', 'to'],
+  f19j_v2: ['desert', 'daughter', 'arrives', 'play', 'Leisure', 'novel'],
+  f19j_g3: ['in', 'on', 'at', 'from', 'to'],
+  s19b_v2: ['architect', 'horrible', 'realistic', 'stamps', 'calories', 'souvenirs'],
+  s19b_g3: ['to', 'before', 'on', 'at', 'for', 'by'],
+  f19d_v2: ['market', 'departure', 'sends', 'paintings', 'kind of', 'Chalk', 'presents', 'near', 'leaves', 'novels']
+};
+
+const QUESTIONS = [
+  // ===================== FALL 2018 — FORM A =====================
+  { id: 'f18a_r1', exam: 'f18a', sec: 'reading', type: 'mcq', q: 'Which day of the week is Tina’s favorite?', opts: ['Monday', 'Tuesday', 'Friday', 'Saturday'], ans: 2, exp: 'Friday is her favorite because Selena stays overnight with her.' },
+  { id: 'f18a_r2', exam: 'f18a', sec: 'reading', type: 'mcq', q: 'How do Tina and Selena travel to school?', opts: ['By bus', 'By car with Selena’s father', 'By train', 'On foot'], ans: 1, exp: 'At seven o’clock, Selena’s father drives them to school by car.' },
+  { id: 'f18a_r3', exam: 'f18a', sec: 'reading', type: 'mcq', q: 'What time do their classes begin?', opts: ['6:30 a.m.', '7:00 a.m.', '7:30 a.m.', '8:00 a.m.'], ans: 2, exp: 'Classes start at half past seven (7:30 a.m.).' },
+  { id: 'f18a_r4', exam: 'f18a', sec: 'reading', type: 'mcq', q: 'What do they do on weekends if the weather is nice?', opts: ['Play piano', 'Have a picnic', 'Go to the gym', 'Study Math'], ans: 1, exp: 'They go to the movie theater or have a picnic when weather is good.' },
+  { id: 'f18a_r5', exam: 'f18a', sec: 'reading', type: 'tf', q: 'Tina has two younger sisters.', ans: false, exp: 'False — Tina is an only child; Selena is only like a sister to her.' },
+  { id: 'f18a_r6', exam: 'f18a', sec: 'reading', type: 'mcq', q: 'On which day do the girls take violin and piano lessons?', opts: ['Mondays', 'Tuesdays', 'Thursdays', 'Fridays'], ans: 0, exp: 'On Mondays, Selena has violin class and Tina has piano class.' },
+  { id: 'f18a_r7', exam: 'f18a', sec: 'reading', type: 'mcq', q: 'What pets do the girls walk after school?', opts: ['Cats', 'Dogs', 'Birds', 'Rabbits'], ans: 1, exp: 'After doing homework, they walk their dogs together.' },
+  { id: 'f18a_r8', exam: 'f18a', sec: 'reading', type: 'tf', q: 'Tina’s mother works as a nurse.', ans: true, exp: 'True — both mothers are nurses at the same hospital.' },
+  { id: 'f18a_r9', exam: 'f18a', sec: 'reading', type: 'tf', q: 'Tina has a busy daily routine.', ans: true, exp: 'True — the passage directly says both girls have a busy life.' },
+  { id: 'f18a_r10', exam: 'f18a', sec: 'reading', type: 'tf', q: 'The girls’ fathers work at the same company.', ans: false, exp: 'False — both are engineers, but they work at different companies.' },
+  { id: 'f18a_r11', exam: 'f18a', sec: 'reading', type: 'tf', q: 'The girls live in the same apartment building.', ans: false, exp: 'False — they live next door to each other.' },
+  { id: 'f18a_r12', exam: 'f18a', sec: 'reading', type: 'tf', q: 'Their school classes finish at 3:00 p.m.', ans: false, exp: 'False — classes finish at 4:00 p.m.' },
+
+  { id: 'f18a_v1', exam: 'f18a', sec: 'vocab', type: 'mcq', q: 'I love going to the ______ for a swim.', opts: ['theatre', 'station', 'beach'], ans: 2, exp: 'You swim at the beach.' },
+  { id: 'f18a_v2', exam: 'f18a', sec: 'vocab', type: 'mcq', q: 'We need a ______ to clean our teeth.', opts: ['toothbrush', 'sandwich', 'DVD'], ans: 0, exp: 'A toothbrush is used to brush teeth.' },
+  { id: 'f18a_v3', exam: 'f18a', sec: 'vocab', type: 'mcq', q: 'We withdraw money from the ______.', opts: ['cash machine', 'pharmacy', 'post office'], ans: 0, exp: 'A cash machine (ATM) dispenses money.' },
+  { id: 'f18a_v4', exam: 'f18a', sec: 'vocab', type: 'mcq', q: 'My favorite drink is mango ______.', opts: ['meat', 'cheese', 'juice'], ans: 2, exp: 'Juice is a drink.' },
+  { id: 'f18a_v5', exam: 'f18a', sec: 'vocab', type: 'mcq', q: '______ chess is great for your brain.', opts: ['Doing', 'Playing', 'Drawing'], ans: 1, exp: 'Collocation: "playing chess".' },
+  { id: 'f18a_v6', exam: 'f18a', sec: 'vocab', type: 'mcq', q: 'Cornflakes are considered breakfast ______.', opts: ['chicken', 'cereals', 'beans'], ans: 1, exp: 'Cornflakes belong to cereals.' },
+  { id: 'f18a_v7', exam: 'f18a', sec: 'vocab', type: 'mcq', q: 'Sisters, mothers, and aunts are all ______.', opts: ['females', 'males', 'teenagers'], ans: 0, exp: 'All three nouns refer to females.' },
+  { id: 'f18a_v8', exam: 'f18a', sec: 'vocab', type: 'mcq', q: 'A ______ is a kind of bus on rails.', opts: ['subway', 'ferry', 'tram'], ans: 2, exp: 'A tram is a streetcar/bus-like rail vehicle.' },
+  { id: 'f18a_v9', exam: 'f18a', sec: 'vocab', type: 'mcq', q: '______ is my favorite leisure activity.', opts: ['Volleyball', 'Reading', 'Football'], ans: 1, exp: 'Reading is a leisure hobby (the other two are team sports).' },
+  { id: 'f18a_v10', exam: 'f18a', sec: 'vocab', type: 'mcq', q: 'This tea needs some ______.', opts: ['sugar', 'salt', 'butter'], ans: 0, exp: 'Sugar sweetens tea.' },
+
+  { id: 'f18a_vb1', exam: 'f18a', sec: 'vocab', type: 'fill', bank: 'f18a_v2', q: 'We went to the ______ to watch the match live.', ans: ['stadium'], exp: 'Live matches are watched inside a stadium.' },
+  { id: 'f18a_vb2', exam: 'f18a', sec: 'vocab', type: 'fill', bank: 'f18a_v2', q: 'Cows eat ______.', ans: ['grass'], exp: 'Cows graze on grass.' },
+  { id: 'f18a_vb3', exam: 'f18a', sec: 'vocab', type: 'fill', bank: 'f18a_v2', q: 'We saw a mummy at the ______.', ans: ['museum'], exp: 'Historical artifacts like mummies are displayed in a museum.' },
+  { id: 'f18a_vb4', exam: 'f18a', sec: 'vocab', type: 'fill', bank: 'f18a_v2', q: 'There isn’t much ______ left in the fridge.', ans: ['butter'], exp: 'Uncountable food item matching "isn’t much": butter.' },
+  { id: 'f18a_vb5', exam: 'f18a', sec: 'vocab', type: 'fill', bank: 'f18a_v2', q: 'Allow an hour to get to the ______ so you don’t miss your flight.', ans: ['airport'], exp: 'Flights depart from the airport.' },
+
+  { id: 'f18a_g1', exam: 'f18a', sec: 'grammar', type: 'mcq', q: 'How ______ time does it take you to get to work?', opts: ['many', 'much', 'far'], ans: 1, exp: '"Time" is uncountable, so use "much".' },
+  { id: 'f18a_g2', exam: 'f18a', sec: 'grammar', type: 'mcq', q: 'Is there ______ milk on the table?', opts: ['some', 'many', 'any'], ans: 2, exp: 'Use "any" in standard questions with uncountable nouns.' },
+  { id: 'f18a_g3', exam: 'f18a', sec: 'grammar', type: 'mcq', q: 'When ______ Naguib Mahfouz born?', opts: ['was', 'were', 'is'], ans: 0, exp: 'Singular past passive: "was born".' },
+  { id: 'f18a_g4', exam: 'f18a', sec: 'grammar', type: 'mcq', q: 'Yes, I have ______ pen.', opts: ['some', 'a', 'an'], ans: 1, exp: '"pen" is singular countable starting with a consonant sound → "a".' },
+  { id: 'f18a_g5', exam: 'f18a', sec: 'grammar', type: 'mcq', q: '______ she work in a restaurant?', opts: ['Has', 'Does', 'Do'], ans: 1, exp: 'Present simple question for "she" takes "Does".' },
+
+  { id: 'f18a_gc1', exam: 'f18a', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: Many people enjoy [to watch] football.', ans: ['watching'], exp: 'After "enjoy", always use gerund (-ing): enjoy watching.' },
+  { id: 'f18a_gc2', exam: 'f18a', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: I [am] born in Cairo, Egypt.', ans: ['was'], exp: 'Birth is in the past: "I was born".' },
+  { id: 'f18a_gc3', exam: 'f18a', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: Giraffes are animals that [was has] tall necks.', ans: ['have'], exp: 'Plural subject "animals" in present fact → "have".' },
+  { id: 'f18a_gc4', exam: 'f18a', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: She [like] chocolate.', ans: ['likes'], exp: 'Third-person singular ("she") needs -s → "likes".' },
+  { id: 'f18a_gc5', exam: 'f18a', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: There are [any] eggs in the fridge.', ans: ['some'], exp: 'Affirmative sentences use "some", not "any".' },
+
+  { id: 'f18a_gp1', exam: 'f18a', sec: 'grammar', type: 'fill', bank: 'f18a_g3', q: 'The village of Esk is ______ the island of Davos.', ans: ['on'], exp: 'Use "on" for islands: on the island.' },
+  { id: 'f18a_gp2', exam: 'f18a', sec: 'grammar', type: 'fill', bank: 'f18a_g3', q: 'She works ______ the city of Gorvan.', ans: ['in'], exp: 'Use "in" for cities: in the city.' },
+  { id: 'f18a_gp3', exam: 'f18a', sec: 'grammar', type: 'fill', bank: 'f18a_g3', q: 'Every morning, she wakes up ______ 7 o’clock.', ans: ['at'], exp: 'Use "at" for exact clock times.' },
+  { id: 'f18a_gp4', exam: 'f18a', sec: 'grammar', type: 'fill', bank: 'f18a_g3', q: 'Then she walks ______ the bus station to the office.', ans: ['from'], exp: 'Pattern: "from [start] to [end]".' },
+  { id: 'f18a_gp5', exam: 'f18a', sec: 'grammar', type: 'fill', bank: 'f18a_g3', q: 'She walks from the bus station ______ the office.', ans: ['to'], exp: 'Destination takes "to".' },
+
+  { id: 'f18a_w1', exam: 'f18a', sec: 'writing', type: 'writing', q: 'Choose ONE topic and write a short paragraph: (1) Your family, OR (2) A short biography of Charles Dickens using the timeline below.', timeline: [['1812','Born in Landport, Portsmouth'],['1836','Married Catherine and had 10 children'],['1836–1870','Wrote 15 novels'],['1837','Published famous novel "Oliver Twist"'],['1870','Died in Chatham, England']], sample: 'Charles Dickens was a famous English novelist. He was born in Landport, Portsmouth in 1812. In 1836, he married Catherine, and they had ten children. One year later, in 1837, he published his famous novel "Oliver Twist." Between 1836 and 1870, he wrote 15 novels. He died in England in 1870.' },
+
+  // ===================== FALL 2018 — FORM B =====================
+  { id: 'f18b_r1', exam: 'f18b', sec: 'reading', type: 'mcq', q: 'Which place became an independent city-state in 1965?', opts: ['Wales', 'Singapore', 'Morocco', 'Tamil'], ans: 1, exp: 'Singapore gained independence in 1965.' },
+  { id: 'f18b_r2', exam: 'f18b', sec: 'reading', type: 'mcq', q: 'The Republic of Singapore is ______.', opts: ['an island', 'a lake', 'a continent', 'a peninsula'], ans: 0, exp: 'Singapore is an island in Southeast Asia.' },
+  { id: 'f18b_r3', exam: 'f18b', sec: 'reading', type: 'mcq', q: 'Malay, English, Mandarin, and Tamil are ______.', opts: ['nationalities', 'countries', 'languages', 'races'], ans: 2, exp: 'They are all languages spoken in Singapore.' },
+  { id: 'f18b_r4', exam: 'f18b', sec: 'reading', type: 'mcq', q: 'Singapore has only a few ______.', opts: ['natural resources', 'man-made resources', 'beaches', 'attractions'], ans: 0, exp: 'Singapore has few natural resources.' },
+  { id: 'f18b_r5', exam: 'f18b', sec: 'reading', type: 'mcq', q: 'Which country became an independent kingdom in 1956?', opts: ['Singapore', 'Wales', 'New Zealand', 'Morocco'], ans: 3, exp: 'Morocco became an independent kingdom in 1956.' },
+  { id: 'f18b_r6', exam: 'f18b', sec: 'reading', type: 'mcq', q: 'Morocco’s economy depends on ______.', opts: ['mining and fishing', 'mining and agriculture', 'fishing and tourism', 'mining and tourism'], ans: 3, exp: 'Its economy relies on mining and tourism.' },
+  { id: 'f18b_r7', exam: 'f18b', sec: 'reading', type: 'mcq', q: 'Which attraction in Morocco is NOT mentioned in the text?', opts: ['Marrakech', 'Historic city of Fez', 'Atlantic & Mediterranean beaches', 'Sahara Desert'], ans: 0, exp: 'Marrakech is not mentioned; Fez is.' },
+  { id: 'f18b_r8', exam: 'f18b', sec: 'reading', type: 'mcq', q: 'What is the official language of Morocco?', opts: ['French', 'Arabic', 'Malay', 'Tamil'], ans: 1, exp: 'Arabic is official; French is used for business.' },
+  { id: 'f18b_r9', exam: 'f18b', sec: 'reading', type: 'tf', q: 'People in Singapore ONLY speak English.', ans: false, exp: 'False — Malay, English, Mandarin, and Tamil are spoken.' },
+  { id: 'f18b_r10', exam: 'f18b', sec: 'reading', type: 'tf', q: 'Morocco is a kingdom.', ans: true, exp: 'True — the Kingdom of Morocco.' },
+  { id: 'f18b_r11', exam: 'f18b', sec: 'reading', type: 'tf', q: 'Fez is a historic city in Morocco.', ans: true, exp: 'True.' },
+
+  { id: 'f18b_v1', exam: 'f18b', sec: 'vocab', type: 'mcq', q: 'A ______ is a drawing/painting showing people’s faces.', opts: ['still life', 'abstract', 'portrait'], ans: 2, exp: 'A portrait depicts a person’s face.' },
+  { id: 'f18b_v2', exam: 'f18b', sec: 'vocab', type: 'mcq', q: 'What do you do in your ______ time?', opts: ['leisure', 'pleasure', 'treasure'], ans: 0, exp: 'Collocation: "leisure time".' },
+  { id: 'f18b_v3', exam: 'f18b', sec: 'vocab', type: 'mcq', q: 'The boat ______ in the river.', opts: ['drives', 'sells', 'sails'], ans: 2, exp: 'Boats sail on water.' },
+  { id: 'f18b_v4', exam: 'f18b', sec: 'vocab', type: 'mcq', q: '______ products are foods made from milk and cheese.', opts: ['Fairy', 'Dairy', 'Meat'], ans: 1, exp: 'Dairy = milk-based foods.' },
+  { id: 'f18b_v5', exam: 'f18b', sec: 'vocab', type: 'mcq', q: 'A woman’s ______ is the man she is married to.', opts: ['cousin', 'adult', 'husband'], ans: 2, exp: 'Married male partner = husband.' },
+  { id: 'f18b_v6', exam: 'f18b', sec: 'vocab', type: 'mcq', q: 'I ______ in a bank.', opts: ['work', 'live', 'study'], ans: 0, exp: 'You work in a bank.' },
+  { id: 'f18b_v7', exam: 'f18b', sec: 'vocab', type: 'mcq', q: 'A car has four ______.', opts: ['flights', 'tickets', 'wheels'], ans: 2, exp: 'Cars drive on four wheels.' },
+  { id: 'f18b_v8', exam: 'f18b', sec: 'vocab', type: 'mcq', q: 'Naguib Mahfouz was a great ______.', opts: ['lecture', 'novelist', 'introduction'], ans: 1, exp: 'He was a world-famous novelist.' },
+  { id: 'f18b_v9', exam: 'f18b', sec: 'vocab', type: 'mcq', q: 'A ______ is a book telling someone’s life story.', opts: ['painting', 'poem', 'biography'], ans: 2, exp: 'Biography = true account of someone’s life.' },
+  { id: 'f18b_v10', exam: 'f18b', sec: 'vocab', type: 'mcq', q: 'Football matches are played in the ______.', opts: ['airport', 'stadium', 'destination'], ans: 1, exp: 'Stadium.' },
+
+  { id: 'f18b_vb1', exam: 'f18b', sec: 'vocab', type: 'fill', bank: 'f18b_v2', q: 'My grandfather is ______. He is 72 years old.', ans: ['old'], exp: '72 years old → old.' },
+  { id: 'f18b_vb2', exam: 'f18b', sec: 'vocab', type: 'fill', bank: 'f18b_v2', q: 'I don’t ______ milk.', ans: ['drink'], exp: 'You drink milk.' },
+  { id: 'f18b_vb3', exam: 'f18b', sec: 'vocab', type: 'fill', bank: 'f18b_v2', q: 'Don’t swim in the ______.', ans: ['river'], exp: 'Water body: river.' },
+  { id: 'f18b_vb4', exam: 'f18b', sec: 'vocab', type: 'fill', bank: 'f18b_v2', q: 'I like ______. It’s my favorite sport.', ans: ['squash'], exp: 'Squash is a racket sport.' },
+  { id: 'f18b_vb5', exam: 'f18b', sec: 'vocab', type: 'fill', bank: 'f18b_v2', q: 'I ate a cheese ______.', ans: ['sandwich'], exp: 'Food item: cheese sandwich.' },
+
+  { id: 'f18b_g1', exam: 'f18b', sec: 'grammar', type: 'mcq', q: 'I like this play. Do you like ______?', opts: ['them', 'her', 'it'], ans: 2, exp: 'Singular object pronoun for "this play" → "it".' },
+  { id: 'f18b_g2', exam: 'f18b', sec: 'grammar', type: 'mcq', q: 'There are ______ apples here.', opts: ['any', 'some', 'much'], ans: 1, exp: 'Affirmative plural countable noun → "some".' },
+  { id: 'f18b_g3', exam: 'f18b', sec: 'grammar', type: 'mcq', q: 'How ______ Ahmed and Osama go to the university?', opts: ['do', 'does', 'have'], ans: 0, exp: 'Plural subject "Ahmed and Osama" → "do".' },
+  { id: 'f18b_g4', exam: 'f18b', sec: 'grammar', type: 'mcq', q: 'My youngest sister was born ______ 1992.', opts: ['on', 'at', 'in'], ans: 2, exp: 'Years take preposition "in".' },
+  { id: 'f18b_g5', exam: 'f18b', sec: 'grammar', type: 'mcq', q: 'How ______ is your home from the university?', opts: ['far', 'long', 'distance'], ans: 0, exp: 'Distance questions use "How far".' },
+
+  { id: 'f18b_gc1', exam: 'f18b', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: I would [likes] some water please.', ans: ['like'], exp: 'Modal "would" takes base verb: would like.' },
+  { id: 'f18b_gc2', exam: 'f18b', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: She wants [buying] new shoes.', ans: ['to buy'], exp: '"want" takes the infinitive: wants to buy.' },
+  { id: 'f18b_gc3', exam: 'f18b', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: He can [to swim].', ans: ['swim'], exp: 'Modals like "can" never take "to": can swim.' },
+  { id: 'f18b_gc4', exam: 'f18b', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: Children can [left] school at 18.', ans: ['leave'], exp: 'After "can", use the base form: leave.' },
+  { id: 'f18b_gc5', exam: 'f18b', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: Please put your card in [a] machine.', ans: ['the'], exp: 'Referring to the specific ATM machine in front of you → "the".' },
+
+  { id: 'f18b_gp1', exam: 'f18b', sec: 'grammar', type: 'fill', bank: 'f18b_g3', q: 'Claude Monet was born ______ November 14th, 1840.', ans: ['on'], exp: 'Specific dates take "on".' },
+  { id: 'f18b_gp2', exam: 'f18b', sec: 'grammar', type: 'fill', bank: 'f18b_g3', q: 'He was born ______ Paris, France.', ans: ['in'], exp: 'Cities and countries take "in".' },
+  { id: 'f18b_gp3', exam: 'f18b', sec: 'grammar', type: 'fill', bank: 'f18b_g3', q: 'His family moved ______ a small town.', ans: ['to'], exp: 'Direction/destination takes "to".' },
+  { id: 'f18b_gp4', exam: 'f18b', sec: 'grammar', type: 'fill', bank: 'f18b_g3', q: 'He wanted ______ paint.', ans: ['to'], exp: 'Infinitive marker: wanted to paint.' },
+  { id: 'f18b_gp5', exam: 'f18b', sec: 'grammar', type: 'fill', bank: 'f18b_g3', q: 'He went to work ______ the studio of Pierre Auguste Renoir.', ans: ['at'], exp: 'Specific workplace/studio location → "at".' },
+
+  { id: 'f18b_w1', exam: 'f18b', sec: 'writing', type: 'writing', q: 'Choose ONE topic: (1) How you spend your free time, OR (2) A short biography of Naguib Mahfouz using the timeline below.', timeline: [['1911','Born'],['1934','Graduated from university'],['1954','Married'],['1988','Won Nobel Prize in Literature'],['2006','Died']], sample: 'Naguib Mahfouz was a great Egyptian novelist. He was born in 1911. He graduated from university in 1934 and got married in 1954. In 1988, he won the Nobel Prize in Literature for his famous stories. He passed away in 2006, leaving a lasting legacy in Arabic literature.' },
+
+  // ===================== FALL 2018/19 — 17 JAN 2019 =====================
+  { id: 'f19j_r1', exam: 'f19j', sec: 'reading', type: 'mcq', q: 'Which adjective best describes Lily when it snows?', opts: ['worried', 'excited', 'sad'], ans: 1, exp: 'Lily was very excited because she had never seen snow before.' },
+  { id: 'f19j_r2', exam: 'f19j', sec: 'reading', type: 'mcq', q: 'This passage is mainly about ______.', opts: ['Lily and the four seasons', 'Winter activities only', 'Halloween costumes only'], ans: 0, exp: 'It describes all four seasons in Lily’s new town.' },
+  { id: 'f19j_r3', exam: 'f19j', sec: 'reading', type: 'mcq', q: 'What does Lily love most about her new town?', opts: ['Her school', 'The food', 'The seasons'], ans: 2, exp: 'Most of all, she loves the four seasons.' },
+  { id: 'f19j_r4', exam: 'f19j', sec: 'reading', type: 'mcq', q: 'What does Lily wear in winter?', opts: ['A scarf around her neck', 'A costume', 'Old shorts and sandals'], ans: 0, exp: 'In winter, she wears gloves, boots, and a scarf.' },
+  { id: 'f19j_r5', exam: 'f19j', sec: 'reading', type: 'mcq', q: 'In which season do leaves fall from trees?', opts: ['Winter', 'Spring', 'Autumn'], ans: 2, exp: 'Autumn (also called Fall) is when leaves drop.' },
+  { id: 'f19j_r6', exam: 'f19j', sec: 'reading', type: 'mcq', q: 'When does Lily go to the pool with friends?', opts: ['In Spring', 'In Autumn', 'In Summer'], ans: 2, exp: 'In summer, she visits the pool.' },
+  { id: 'f19j_r7', exam: 'f19j', sec: 'reading', type: 'mcq', q: 'What happens in spring?', opts: ['Flowers bloom and trees turn green', 'Dogs lie in the shade', 'Leaves turn yellow'], ans: 0, exp: 'Spring brings blooming flowers and green trees.' },
+  { id: 'f19j_r8', exam: 'f19j', sec: 'reading', type: 'mcq', q: 'Which season has two names (Autumn / Fall)?', opts: ['Summer', 'Fall', 'Winter'], ans: 1, exp: 'Autumn is also known as Fall.' },
+  { id: 'f19j_r9', exam: 'f19j', sec: 'reading', type: 'tf', q: 'Lily does not wear gloves in winter.', ans: false, exp: 'False — she wears gloves to keep her hands warm.' },
+  { id: 'f19j_r10', exam: 'f19j', sec: 'reading', type: 'tf', q: 'It snowed five times in Lily’s new town.', ans: false, exp: 'False — it snowed once.' },
+  { id: 'f19j_r11', exam: 'f19j', sec: 'reading', type: 'tf', q: 'Halloween comes in autumn.', ans: true, exp: 'True.' },
+
+  { id: 'f19j_v1', exam: 'f19j', sec: 'vocab', type: 'mcq', q: 'Cheese, eggs, and butter are ______.', opts: ['dairy', 'meat', 'fruit'], ans: 0, exp: 'Dairy category.' },
+  { id: 'f19j_v2', exam: 'f19j', sec: 'vocab', type: 'mcq', q: 'I would like to buy a pair of ______.', opts: ['jacket', 't-shirt', 'jeans'], ans: 2, exp: 'Plural clothing item taking "a pair of" → jeans.' },
+  { id: 'f19j_v3', exam: 'f19j', sec: 'vocab', type: 'mcq', q: 'In summer, we enjoy ______; it’s our favorite sport.', opts: ['shopping', 'surfing', 'computer games'], ans: 1, exp: 'Surfing is a summer water sport.' },
+  { id: 'f19j_v4', exam: 'f19j', sec: 'vocab', type: 'mcq', q: 'The Mona Lisa is one of the most famous ______.', opts: ['paintings', 'writers', 'poets'], ans: 0, exp: 'Painting.' },
+  { id: 'f19j_v5', exam: 'f19j', sec: 'vocab', type: 'mcq', q: 'The ship can ______ in the ocean.', opts: ['fly', 'sail', 'drive'], ans: 1, exp: 'Ships sail.' },
+  { id: 'f19j_v6', exam: 'f19j', sec: 'vocab', type: 'mcq', q: '______ are my father and my mother.', opts: ['Parents', 'Uncles', 'Grandfather'], ans: 0, exp: 'Parents.' },
+  { id: 'f19j_v7', exam: 'f19j', sec: 'vocab', type: 'mcq', q: '______ are different kinds of literature.', opts: ['Novels', 'Poems', 'Both (a and b)'], ans: 2, exp: 'Both novels and poems are literature.' },
+  { id: 'f19j_v8', exam: 'f19j', sec: 'vocab', type: 'mcq', q: 'An ______ is between 60 and 100 years old.', opts: ['old person', 'adult', 'teenager'], ans: 0, exp: 'Matches "an old person".' },
+  { id: 'f19j_v9', exam: 'f19j', sec: 'vocab', type: 'mcq', q: 'A ______ is a method of transport.', opts: ['fish', 'chair', 'plane'], ans: 2, exp: 'Plane.' },
+  { id: 'f19j_v10', exam: 'f19j', sec: 'vocab', type: 'mcq', q: '______ are a kind of vegetable.', opts: ['Bread', 'Potatoes', 'Rice'], ans: 1, exp: 'Potatoes.' },
+
+  { id: 'f19j_vb1', exam: 'f19j', sec: 'vocab', type: 'fill', bank: 'f19j_v2', q: 'One of my favorite ______ activities is shopping.', ans: ['leisure'], exp: 'Leisure activities.' },
+  { id: 'f19j_vb2', exam: 'f19j', sec: 'vocab', type: 'fill', bank: 'f19j_v2', q: 'A ______ is a story with actors in a theatre.', ans: ['play'], exp: 'Stage drama = play.' },
+  { id: 'f19j_vb3', exam: 'f19j', sec: 'vocab', type: 'fill', bank: 'f19j_v2', q: 'The train ______ at London at 11:30.', ans: ['arrives'], exp: 'Train arrives at a station.' },
+  { id: 'f19j_vb4', exam: 'f19j', sec: 'vocab', type: 'fill', bank: 'f19j_v2', q: 'I have a girl; she is my ______.', ans: ['daughter'], exp: 'Daughter.' },
+  { id: 'f19j_vb5', exam: 'f19j', sec: 'vocab', type: 'fill', bank: 'f19j_v2', q: 'The ______ is a very hot place.', ans: ['desert'], exp: 'Desert.' },
+
+  { id: 'f19j_g1', exam: 'f19j', sec: 'grammar', type: 'mcq', q: 'How ______ coffee do you drink every day?', opts: ['many', 'much', 'far'], ans: 1, exp: 'Coffee is uncountable → "much".' },
+  { id: 'f19j_g2', exam: 'f19j', sec: 'grammar', type: 'mcq', q: 'They don’t want ______ rice today.', opts: ['to eat', 'eating', 'eat'], ans: 0, exp: '"want" takes "to + base verb".' },
+  { id: 'f19j_g3', exam: 'f19j', sec: 'grammar', type: 'mcq', q: 'Children can ______ in a shop at 16.', opts: ['works', 'work', 'to work'], ans: 1, exp: 'Modal "can" + base verb.' },
+  { id: 'f19j_g4', exam: 'f19j', sec: 'grammar', type: 'mcq', q: 'Naguib Mahfouz ______ the Nobel Prize in 1988.', opts: ['won', 'win', 'wined'], ans: 0, exp: 'Irregular past tense of "win" is "won".' },
+  { id: 'f19j_g5', exam: 'f19j', sec: 'grammar', type: 'mcq', q: 'She ______ buying presents for parties.', opts: ['to love', 'love', 'loves'], ans: 2, exp: 'Third-person singular present: loves.' },
+
+  { id: 'f19j_gc1', exam: 'f19j', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: Teenagers [not] have a CD player at 14.', ans: ["don't", 'do not'], exp: 'Negating "have" for plural subject: don’t have.' },
+  { id: 'f19j_gc2', exam: 'f19j', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: He [is] born in Cairo, Egypt.', ans: ['was'], exp: 'Past tense: was born.' },
+  { id: 'f19j_gc3', exam: 'f19j', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: Where [do] he travel every year?', ans: ['does'], exp: 'Third-person singular question auxiliary: does.' },
+  { id: 'f19j_gc4', exam: 'f19j', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: Monet [lives] in Paris from 1870 to 1880.', ans: ['lived'], exp: 'Completed past time period → past simple "lived".' },
+  { id: 'f19j_gc5', exam: 'f19j', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: I would like [any] chips, please.', ans: ['some'], exp: 'Polite offers and requests use "some".' },
+
+  { id: 'f19j_gp1', exam: 'f19j', sec: 'grammar', type: 'fill', bank: 'f19j_g3', q: 'I have a big house ______ an island.', ans: ['on'], exp: 'On an island.' },
+  { id: 'f19j_gp2', exam: 'f19j', sec: 'grammar', type: 'fill', bank: 'f19j_g3', q: 'Tom and Mary live ______ a small town.', ans: ['in'], exp: 'In a town.' },
+  { id: 'f19j_gp3', exam: 'f19j', sec: 'grammar', type: 'fill', bank: 'f19j_g3', q: 'Many tourists go ______ this lake every year.', ans: ['to'], exp: 'Go to this lake.' },
+  { id: 'f19j_gp4', exam: 'f19j', sec: 'grammar', type: 'fill', bank: 'f19j_g3', q: 'David is not ______ Boston.', ans: ['from'], exp: 'From Boston (origin).' },
+  { id: 'f19j_gp5', exam: 'f19j', sec: 'grammar', type: 'fill', bank: 'f19j_g3', q: 'Look ______ this picture on the wall.', ans: ['at'], exp: 'Look at.' },
+
+  { id: 'f19j_w1', exam: 'f19j', sec: 'writing', type: 'writing', q: 'Choose ONE topic: (1) Write a short paragraph about yourself, OR (2) Write a letter inviting a friend to your birthday.', sample: 'Dear Omar,\nI am having a birthday party next Friday at 7 p.m. at my house. We will have food, music, and games with all our friends. I really hope you can come and celebrate with me!\nBest,\nBasem' },
+
+  // ===================== SPRING 2018/19 — FORM A =====================
+  { id: 's19a_r1', exam: 's19a', sec: 'reading', type: 'mcq', q: 'Why did William leave school when he was young?', opts: ['To start a donut shop', 'He hated school', 'To help his father', 'To make a plan'], ans: 2, exp: 'Family money problems forced him to help at his father’s store.' },
+  { id: 's19a_r2', exam: 's19a', sec: 'reading', type: 'mcq', q: 'What surprised him about his food truck service?', opts: ['Customers dunked donuts', 'No other coffee shops existed', 'Half of sales came from coffee and donuts', 'Only kids bought donuts'], ans: 2, exp: 'About half of sales came from coffee and donuts.' },
+  { id: 's19a_r3', exam: 's19a', sec: 'reading', type: 'mcq', q: 'At the time, Open Kettle’s coffee and donuts were considered ______.', opts: ['famous', 'expensive', 'interesting', 'changing'], ans: 1, exp: '10¢ coffee and 5¢ donut were very expensive then.' },
+  { id: 's19a_r4', exam: 's19a', sec: 'reading', type: 'mcq', q: 'What is NOT true about "Open Kettle"?', opts: ['It went out of business', 'It became Dunkin’ Donuts', 'It opened in 1948', 'It opened in Quincy, MA'], ans: 0, exp: 'It was very successful and simply changed its name.' },
+  { id: 's19a_r5', exam: 's19a', sec: 'reading', type: 'mcq', q: 'Why did William gain lots of industry experience?', opts: ['Brothers helped him', 'He worked many different jobs', 'He attended good schools', 'He traveled abroad'], ans: 1, exp: 'He worked many different food-industry jobs as a teen.' },
+  { id: 's19a_r6', exam: 's19a', sec: 'reading', type: 'mcq', q: 'What was William unhappy with?', opts: ['The shop itself', 'The name of the shop', 'The customers', 'The location'], ans: 1, exp: 'He disliked the name "Open Kettle".' },
+  { id: 's19a_r7', exam: 's19a', sec: 'reading', type: 'mcq', q: 'The word "teenage" refers to ages ______.', opts: ['0 – 11', 'adult', 'old', '12 – 19'], ans: 3, exp: 'Teenagers are roughly 13–19 (exam option D: 12–19).' },
+  { id: 's19a_r8', exam: 's19a', sec: 'reading', type: 'tf', q: 'William had three brothers and sisters (four children total).', ans: true, exp: 'True — one of four children means three siblings.' },
+  { id: 's19a_r9', exam: 's19a', sec: 'reading', type: 'tf', q: 'Coffee cost five cents and a donut cost ten cents.', ans: false, exp: 'False — coffee was 10 cents and a donut was 5 cents.' },
+  { id: 's19a_r10', exam: 's19a', sec: 'reading', type: 'tf', q: 'William left school in the seventh grade.', ans: false, exp: 'False — he left in the eighth grade.' },
+  { id: 's19a_r11', exam: 's19a', sec: 'reading', type: 'tf', q: 'His father owned a bakery store.', ans: false, exp: 'False — a grocery store.' },
+
+  { id: 's19a_v1', exam: 's19a', sec: 'vocab', type: 'mcq', q: 'Garlic, onion, and tomato are ______.', opts: ['dairy', 'vegetables', 'fruit'], ans: 1, exp: 'Vegetables.' },
+  { id: 's19a_v2', exam: 's19a', sec: 'vocab', type: 'mcq', q: 'I will buy a pair of ______.', opts: ['jacket', 'T-shirt', 'trainers'], ans: 2, exp: 'Shoes/trainers come in pairs.' },
+  { id: 's19a_v3', exam: 's19a', sec: 'vocab', type: 'mcq', q: 'In summer, I enjoy ______; it’s my favorite sport.', opts: ['shopping', 'swimming', 'computer games'], ans: 1, exp: 'Swimming.' },
+  { id: 's19a_v4', exam: 's19a', sec: 'vocab', type: 'mcq', q: 'A seascape is a kind of ______.', opts: ['painting', 'painter', 'poetry'], ans: 0, exp: 'Painting of the sea.' },
+  { id: 's19a_v5', exam: 's19a', sec: 'vocab', type: 'mcq', q: 'The bird can ______ in the sky.', opts: ['fly', 'sail', 'drive'], ans: 0, exp: 'Birds fly.' },
+
+  { id: 's19a_g1', exam: 's19a', sec: 'grammar', type: 'mcq', q: 'How ______ tea do you drink every day?', opts: ['many', 'much', 'far'], ans: 1, exp: 'Tea is uncountable → "much".' },
+  { id: 's19a_g2', exam: 's19a', sec: 'grammar', type: 'mcq', q: 'They don’t want ______ football today.', opts: ['to play', 'playing', 'play'], ans: 0, exp: 'want + to + verb.' },
+  { id: 's19a_g3', exam: 's19a', sec: 'grammar', type: 'mcq', q: 'Teenagers can ______ a lorry at 19.', opts: ['drives', 'drive', 'to drive'], ans: 1, exp: 'can + base verb.' },
+  { id: 's19a_g4', exam: 's19a', sec: 'grammar', type: 'mcq', q: 'Ahmed Zewail ______ the Nobel Prize in 1999.', opts: ['won', 'win', 'wined'], ans: 0, exp: 'Past tense of win = won.' },
+  { id: 's19a_g5', exam: 's19a', sec: 'grammar', type: 'mcq', q: 'She ______ listening to music on an iPod.', opts: ['to like', 'like', 'likes'], ans: 2, exp: 'She likes.' },
+  { id: 's19a_gc1', exam: 's19a', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: Children [not] have a CD player at 16.', ans: ["don't", 'do not'], exp: 'Present negative for plural subject: don’t have.' },
+  { id: 's19a_gc2', exam: 's19a', sec: 'grammar', type: 'fill', q: 'Fix the underlined error: Mohamed [is] born in Cairo, Egypt.', ans: ['was'], exp: 'Past tense: was born.' },
+
+  { id: 's19a_w1', exam: 's19a', sec: 'writing', type: 'writing', q: 'Choose ONE topic: (1) Write about yourself, OR (2) Write about the sport you like most.', sample: 'My favorite sport is football. I play it with my friends every weekend because it keeps me healthy and active. It also teaches teamwork and quick thinking. Watching big matches makes me very excited!' },
+
+  // ===================== SPRING 2018/19 — FORM B =====================
+  { id: 's19b_r1', exam: 's19b', sec: 'reading', type: 'mcq', q: 'Where does Tomas live?', opts: ['Berlin', 'Vienna', 'London', 'Paris'], ans: 1, exp: 'Tomas lives in Vienna.' },
+  { id: 's19b_r2', exam: 's19b', sec: 'reading', type: 'mcq', q: 'How old is Tomas?', opts: ['13', '16', '19', '12'], ans: 0, exp: 'He turned 13 last month.' },
+  { id: 's19b_r3', exam: 's19b', sec: 'reading', type: 'tf', q: 'Tomas likes his Math teacher.', ans: false, exp: 'False — he says he is terrible at Math and dislikes the teacher.' },
+  { id: 's19b_r4', exam: 's19b', sec: 'reading', type: 'mcq', q: 'Why does Tomas enjoy Geography most?', opts: ['His friends like it', 'It is the easiest subject', 'He has a great coach', 'It is online'], ans: 1, exp: 'It is probably the easiest subject for him.' },
+  { id: 's19b_r5', exam: 's19b', sec: 'reading', type: 'mcq', q: 'What sport does Tomas play on the school team?', opts: ['Football', 'Volleyball', 'Basketball', 'Tennis'], ans: 2, exp: 'Basketball.' },
+  { id: 's19b_r6', exam: 's19b', sec: 'reading', type: 'mcq', q: 'Who are Tomas’s two best friends?', opts: ['Ralf and Kurt', 'Martina and Betta', 'Tina and Selena', 'Mark and Ali'], ans: 0, exp: 'Ralf and Kurt.' },
+  { id: 's19b_r7', exam: 's19b', sec: 'reading', type: 'tf', q: 'Tomas lives alone.', ans: false, exp: 'False — he lives with his parents and two sisters.' },
+  { id: 's19b_r8', exam: 's19b', sec: 'reading', type: 'tf', q: 'His sisters Martina and Betta are older than him.', ans: true, exp: 'True — 16 and 19 vs. Tomas (13).' },
+  { id: 's19b_r9', exam: 's19b', sec: 'reading', type: 'tf', q: 'Tomas is already a professional basketball player.', ans: false, exp: 'False — his coach says one day he could become one.' },
+  { id: 's19b_r10', exam: 's19b', sec: 'reading', type: 'tf', q: 'Tomas values his friends more than his family.', ans: false, exp: 'False — he says "apart from my family, of course!"' },
+
+  { id: 's19b_v1', exam: 's19b', sec: 'vocab', type: 'mcq', q: 'This watch is very ______ and I don’t have enough money.', opts: ['fast', 'expensive', 'slow', 'dangerous'], ans: 1, exp: 'Expensive.' },
+  { id: 's19b_v2', exam: 's19b', sec: 'vocab', type: 'mcq', q: 'Tea arrived in Europe at the start of the 18th ______.', opts: ['decade', 'year', 'week', 'century'], ans: 3, exp: 'Century = 100 years.' },
+  { id: 's19b_v3', exam: 's19b', sec: 'vocab', type: 'mcq', q: 'A ______ is a kind of non-fiction literature.', opts: ['novel', 'architecture', 'biography', 'landscape'], ans: 2, exp: 'Biography.' },
+  { id: 's19b_v4', exam: 's19b', sec: 'vocab', type: 'mcq', q: 'When I feel hungry at university, I buy a ______.', opts: ['snack', 'snake', 'sack', 'snuck'], ans: 0, exp: 'Snack.' },
+  { id: 's19b_v5', exam: 's19b', sec: 'vocab', type: 'mcq', q: 'He is ______.', opts: ['England', 'French', 'Canada', 'Egypt'], ans: 1, exp: 'Only "French" is a nationality adjective.' },
+  { id: 's19b_v6', exam: 's19b', sec: 'vocab', type: 'mcq', q: 'I need my ______ to pay for online shopping.', opts: ['pet', 'passport', 'mp3 player', 'credit card'], ans: 3, exp: 'Credit card.' },
+  { id: 's19b_v7', exam: 's19b', sec: 'vocab', type: 'mcq', q: 'A ______ is a kind of boat.', opts: ['hovercraft', 'train', 'underground', 'taxi'], ans: 0, exp: 'Hovercraft.' },
+  { id: 's19b_v8', exam: 's19b', sec: 'vocab', type: 'mcq', q: 'My uncles, aunts, and cousins are my ______.', opts: ['grandparents', 'parents', 'relatives', 'husbands'], ans: 2, exp: 'Relatives.' },
+  { id: 's19b_v9', exam: 's19b', sec: 'vocab', type: 'mcq', q: '______ time means when the train leaves.', opts: ['Destination', 'Stops', 'Departure', 'Arrival'], ans: 2, exp: 'Departure.' },
+  { id: 's19b_v10', exam: 's19b', sec: 'vocab', type: 'mcq', q: 'I slept well yesterday. The bed was very ______.', opts: ['easy', 'comfortable', 'lazy', 'busy'], ans: 1, exp: 'Comfortable.' },
+
+  { id: 's19b_vb1', exam: 's19b', sec: 'vocab', type: 'fill', bank: 's19b_v2', q: 'I always buy some ______ when I travel to Europe.', ans: ['souvenirs'], exp: 'Souvenirs are travel keepsakes.' },
+  { id: 's19b_vb2', exam: 's19b', sec: 'vocab', type: 'fill', bank: 's19b_v2', q: 'Our manager is very ______; he deals with things practically.', ans: ['realistic'], exp: 'Realistic.' },
+  { id: 's19b_vb3', exam: 's19b', sec: 'vocab', type: 'fill', bank: 's19b_v2', q: 'Sara likes designing buildings so she wants to be an ______.', ans: ['architect'], exp: 'Architect.' },
+  { id: 's19b_vb4', exam: 's19b', sec: 'vocab', type: 'fill', bank: 's19b_v2', q: 'We buy ______ from the post office.', ans: ['stamps'], exp: 'Stamps.' },
+  { id: 's19b_vb5', exam: 's19b', sec: 'vocab', type: 'fill', bank: 's19b_v2', q: 'There are fewer ______ in chicken than in potatoes.', ans: ['calories'], exp: 'Calories.' },
+
+  { id: 's19b_g1', exam: 's19b', sec: 'grammar', type: 'mcq', q: 'Would you like ______ coffee?', opts: ['any', 'some', 'an', 'many'], ans: 1, exp: 'Polite offer takes "some".' },
+  { id: 's19b_g2', exam: 's19b', sec: 'grammar', type: 'mcq', q: '______ lectures on Thursday?', opts: ['Have you', 'Do you', 'Do you have', 'Has'], ans: 2, exp: 'Standard question: Do you have...?' },
+  { id: 's19b_g3', exam: 's19b', sec: 'grammar', type: 'mcq', q: '______ do you work?', opts: ['Where', 'What', 'Who', 'How many'], ans: 0, exp: 'Place question: Where.' },
+  { id: 's19b_g4', exam: 's19b', sec: 'grammar', type: 'mcq', q: 'He is a receptionist, but he does not ______ his job.', opts: ['likes', 'to like', 'liked', 'like'], ans: 3, exp: 'After "does not", use base verb.' },
+  { id: 's19b_g5', exam: 's19b', sec: 'grammar', type: 'mcq', q: 'Jamaica is an island in ______ Caribbean Sea.', opts: ['a', 'an', 'the', 'on'], ans: 2, exp: 'Seas and oceans take "the".' },
+
+  { id: 's19b_pl1', exam: 's19b', sec: 'grammar', type: 'fill', q: 'Write the plural form of: wife', ans: ['wives'], exp: '-fe changes to -ves.' },
+  { id: 's19b_pl2', exam: 's19b', sec: 'grammar', type: 'fill', q: 'Write the plural form of: person', ans: ['people'], exp: 'Irregular plural: people.' },
+  { id: 's19b_pl3', exam: 's19b', sec: 'grammar', type: 'fill', q: 'Write the plural form of: watch', ans: ['watches'], exp: 'Words ending in -ch add -es.' },
+  { id: 's19b_pl4', exam: 's19b', sec: 'grammar', type: 'fill', q: 'Write the plural form of: giraffe', ans: ['giraffes'], exp: 'Regular plural: giraffes.' },
+  { id: 's19b_pl5', exam: 's19b', sec: 'grammar', type: 'fill', q: 'Write the plural form of: berry', ans: ['berries'], exp: 'Consonant + y → -ies.' },
+
+  { id: 's19b_gp1', exam: 's19b', sec: 'grammar', type: 'fill', bank: 's19b_g3', q: 'Charles Dickens was famous ______ his humor and satire.', ans: ['for'], exp: 'Famous for.' },
+  { id: 's19b_gp2', exam: 's19b', sec: 'grammar', type: 'fill', bank: 's19b_g3', q: 'My flight ______ London was two hours late.', ans: ['to'], exp: 'Flight to.' },
+  { id: 's19b_gp3', exam: 's19b', sec: 'grammar', type: 'fill', bank: 's19b_g3', q: 'I always go to the gym ______ Friday.', ans: ['on'], exp: 'Days take "on".' },
+  { id: 's19b_gp4', exam: 's19b', sec: 'grammar', type: 'fill', bank: 's19b_g3', q: 'In Britain, children can leave school ______ 16.', ans: ['at'], exp: 'Exact age takes "at".' },
+  { id: 's19b_gp5', exam: 's19b', sec: 'grammar', type: 'fill', bank: 's19b_g3', q: 'Traveling ______ plane is the safest mode.', ans: ['by'], exp: 'Transport method takes "by".' },
+
+  { id: 's19b_gc1', exam: 's19b', sec: 'grammar', type: 'fill', q: 'Fix the error: He hates [goes] shopping with his wife.', ans: ['going'], exp: 'hate + verb-ing: going.' },
+  { id: 's19b_gc2', exam: 's19b', sec: 'grammar', type: 'fill', q: 'Fix the error: Did you [went] to the cinema last week?', ans: ['go'], exp: 'After "Did", use base verb: go.' },
+  { id: 's19b_gc3', exam: 's19b', sec: 'grammar', type: 'fill', q: 'Fix the error: There [aren’t] any milk in the fridge.', ans: ["isn't", 'is not'], exp: '"milk" is uncountable singular → isn’t.' },
+  { id: 's19b_gc4', exam: 's19b', sec: 'grammar', type: 'fill', q: 'Fix the error: Farida can [swimming] well.', ans: ['swim'], exp: 'can + base verb.' },
+  { id: 's19b_gc5', exam: 's19b', sec: 'grammar', type: 'fill', q: 'Fix the error: I [buy] yesterday a new dictionary.', ans: ['bought'], exp: 'Past tense of buy = bought.' },
+
+  { id: 's19b_w1', exam: 's19b', sec: 'writing', type: 'writing', q: 'Write at least 5 sentences on ONE topic: (1) Your family, OR (2) How you spend your weekend.', sample: 'On weekends, I like to relax after a busy week of studying. On Friday mornings, I spend time with my family and have a big breakfast. In the afternoon, I meet my friends for coffee or play video games. Sometimes I watch a football match at night.' },
+
+  // ===================== FALL 2019/20 — 31 DEC 2019 =====================
+  { id: 'f19d_r1', exam: 'f19d', sec: 'reading', type: 'tf', q: 'Exercise helps employees do better work.', ans: true, exp: 'True.' },
+  { id: 'f19d_r2', exam: 'f19d', sec: 'reading', type: 'tf', q: 'Exercise is good for the body, but does not affect the brain.', ans: false, exp: 'False — jogging releases chemicals that improve brain function and mood.' },
+  { id: 'f19d_r3', exam: 'f19d', sec: 'reading', type: 'tf', q: 'Exercise can hurt relationships at work.', ans: false, exp: 'False — workers get along better with colleagues.' },
+  { id: 'f19d_r4', exam: 'f19d', sec: 'reading', type: 'tf', q: 'Companies avoid putting fitness centers at work.', ans: false, exp: 'False — many companies add them because everyone benefits.' },
+  { id: 'f19d_r5', exam: 'f19d', sec: 'reading', type: 'mcq', q: 'What does the word "moods" mean?', opts: ['feelings', 'behavior', 'no feelings'], ans: 0, exp: 'Moods = emotional states/feelings.' },
+  { id: 'f19d_r6', exam: 'f19d', sec: 'reading', type: 'mcq', q: 'What is a "fitness center"?', opts: ['a place to work', 'a place to exercise', 'a place to sleep'], ans: 1, exp: 'A gym/place for physical exercise.' },
+
+  { id: 'f19d_v1', exam: 'f19d', sec: 'vocab', type: 'mcq', q: '______ is a type of leisure activity.', opts: ['Reading novels', 'Swimming', 'Handball'], ans: 0, exp: 'Reading novels.' },
+  { id: 'f19d_v2', exam: 'f19d', sec: 'vocab', type: 'mcq', q: 'I have a basketball match at the ______.', opts: ['mall', 'sports center', 'cinema'], ans: 1, exp: 'Sports center.' },
+  { id: 'f19d_v3', exam: 'f19d', sec: 'vocab', type: 'mcq', q: 'My ______ number is 2384; I must go to the airport.', opts: ['flight', 'bus', 'bus station'], ans: 0, exp: 'Flight number.' },
+  { id: 'f19d_v4', exam: 'f19d', sec: 'vocab', type: 'mcq', q: 'A ______ uses rhyming words like "say" and "play".', opts: ['play', 'poem', 'novel'], ans: 1, exp: 'Poem.' },
+  { id: 'f19d_v5', exam: 'f19d', sec: 'vocab', type: 'mcq', q: 'Gaudí designed buildings, so he was ______.', opts: ['an author', 'a lecturer', 'an architect'], ans: 2, exp: 'Architect.' },
+  { id: 'f19d_v6', exam: 'f19d', sec: 'vocab', type: 'mcq', q: 'Juan ______ his bicycle to the station.', opts: ['drives', 'rides', 'walks'], ans: 1, exp: 'Ride a bicycle.' },
+  { id: 'f19d_v7', exam: 'f19d', sec: 'vocab', type: 'mcq', q: 'Garlic, onion, and tomato are ______.', opts: ['dairy', 'vegetables', 'fruit'], ans: 1, exp: 'Vegetables.' },
+  { id: 'f19d_v8', exam: 'f19d', sec: 'vocab', type: 'mcq', q: 'I will buy a pair of ______.', opts: ['jacket', 't-shirt', 'trainers'], ans: 2, exp: 'Trainers.' },
+  { id: 'f19d_v9', exam: 'f19d', sec: 'vocab', type: 'mcq', q: 'In summer, I enjoy ______; it’s my favorite sport.', opts: ['shopping', 'swimming', 'computer games'], ans: 1, exp: 'Swimming.' },
+  { id: 'f19d_v10', exam: 'f19d', sec: 'vocab', type: 'mcq', q: 'A seascape is a kind of ______.', opts: ['painting', 'biography', 'poetry'], ans: 0, exp: 'Painting.' },
+
+  { id: 'f19d_vb1', exam: 'f19d', sec: 'vocab', type: 'fill', bank: 'f19d_v2', q: 'I need ______ to write on the blackboard.', ans: ['chalk'], exp: 'Chalk.' },
+  { id: 'f19d_vb2', exam: 'f19d', sec: 'vocab', type: 'fill', bank: 'f19d_v2', q: 'A ______ is where people go shopping.', ans: ['market'], exp: 'Market.' },
+  { id: 'f19d_vb3', exam: 'f19d', sec: 'vocab', type: 'fill', bank: 'f19d_v2', q: 'I got many ______ on my birthday.', ans: ['presents'], exp: 'Presents.' },
+  { id: 'f19d_vb4', exam: 'f19d', sec: 'vocab', type: 'fill', bank: 'f19d_v2', q: '12:55 is the train’s ______ time from London.', ans: ['departure'], exp: 'Departure.' },
+  { id: 'f19d_vb5', exam: 'f19d', sec: 'vocab', type: 'fill', bank: 'f19d_v2', q: 'Paul parked the car ______ the house.', ans: ['near'], exp: 'Near.' },
+  { id: 'f19d_vb6', exam: 'f19d', sec: 'vocab', type: 'fill', bank: 'f19d_v2', q: 'Fictional stories in books are called ______.', ans: ['novels'], exp: 'Novels.' },
+  { id: 'f19d_vb7', exam: 'f19d', sec: 'vocab', type: 'fill', bank: 'f19d_v2', q: 'Monica ______ a letter to her friend every month.', ans: ['sends'], exp: 'Sends.' },
+  { id: 'f19d_vb8', exam: 'f19d', sec: 'vocab', type: 'fill', bank: 'f19d_v2', q: 'In autumn, tree ______ fall to the ground.', ans: ['leaves'], exp: 'Leaves.' },
+  { id: 'f19d_vb9', exam: 'f19d', sec: 'vocab', type: 'fill', bank: 'f19d_v2', q: 'A tram is a ______ bus.', ans: ['kind of'], exp: 'Kind of.' },
+  { id: 'f19d_vb10', exam: 'f19d', sec: 'vocab', type: 'fill', bank: 'f19d_v2', q: 'A landscape is a kind of ______.', ans: ['paintings', 'painting'], exp: 'Landscape belongs to paintings.' },
+
+  { id: 'f19d_g1', exam: 'f19d', sec: 'grammar', type: 'mcq', q: 'Shakespeare’s plays ______ very famous.', opts: ['was', 'has', 'were', 'had'], ans: 2, exp: 'Plural past noun "plays" → "were".' },
+  { id: 'f19d_g2', exam: 'f19d', sec: 'grammar', type: 'mcq', q: 'Dickens ______ born in 1813.', opts: ['were', 'has', 'was', 'have'], ans: 2, exp: 'Singular past passive: was born.' },
+  { id: 'f19d_g3', exam: 'f19d', sec: 'grammar', type: 'mcq', q: 'What was Gaudí______ real name?', opts: ['is', 'was', "'s", 'were'], ans: 2, exp: 'Possessive apostrophe-s.' },
+  { id: 'f19d_g4', exam: 'f19d', sec: 'grammar', type: 'mcq', q: 'I don’t like novels. I don’t read ______.', opts: ['it', 'him', 'them', 'her'], ans: 2, exp: 'Plural object pronoun → them.' },
+  { id: 'f19d_g5', exam: 'f19d', sec: 'grammar', type: 'mcq', q: 'Charles Dickens was famous ______ his novel "Oliver Twist".', opts: ['to', 'for', 'on', 'at'], ans: 1, exp: 'Famous for.' },
+  { id: 'f19d_g6', exam: 'f19d', sec: 'grammar', type: 'mcq', q: 'Monet moved ______ London.', opts: ['on', 'to', 'in', 'for'], ans: 1, exp: 'Move to.' },
+  { id: 'f19d_g7', exam: 'f19d', sec: 'grammar', type: 'mcq', q: 'How ______ tea do you drink every day?', opts: ['many', 'much', 'far', 'long'], ans: 1, exp: 'How much tea.' },
+  { id: 'f19d_g8', exam: 'f19d', sec: 'grammar', type: 'mcq', q: 'They don’t want ______ football today.', opts: ['to play', 'playing', 'play', 'played'], ans: 0, exp: 'want to play.' },
+  { id: 'f19d_g9', exam: 'f19d', sec: 'grammar', type: 'mcq', q: 'Malak and Nadine enjoy ______ sports.', opts: ['to watch', 'watching', 'watch', 'watched'], ans: 1, exp: 'enjoy watching.' },
+  { id: 'f19d_g10', exam: 'f19d', sec: 'grammar', type: 'mcq', q: 'Ahmed Zewail ______ the Nobel Prize in 1999.', opts: ['won', 'win', 'wined', 'wonn'], ans: 0, exp: 'Won.' },
+
+  { id: 'f19d_gc1', exam: 'f19d', sec: 'grammar', type: 'fill', q: 'Fix the error: Many [person] photograph birds.', ans: ['people'], exp: 'Plural of person after "many" is people.' },
+  { id: 'f19d_gc2', exam: 'f19d', sec: 'grammar', type: 'fill', q: 'Fix the error: I need [bigs] closets.', ans: ['big'], exp: 'Adjectives never take plural -s.' },
+  { id: 'f19d_gc3', exam: 'f19d', sec: 'grammar', type: 'fill', q: 'Fix the error: A police officer [drive] a fast car.', ans: ['drives'], exp: 'Third-person singular needs -s: drives.' },
+  { id: 'f19d_gc4', exam: 'f19d', sec: 'grammar', type: 'fill', q: 'Fix the error: I did not [went] to school in summer.', ans: ['go'], exp: 'did not + base verb: go.' },
+  { id: 'f19d_gc5', exam: 'f19d', sec: 'grammar', type: 'fill', q: 'Fix the error: I [go] to the university yesterday.', ans: ['went'], exp: '"yesterday" requires past tense: went.' },
+  { id: 'f19d_gc6', exam: 'f19d', sec: 'grammar', type: 'fill', q: 'Fix the error: Capital of Spain [are] Madrid.', ans: ['is'], exp: 'Singular subject "Capital" → is.' },
+
+  { id: 'f19d_w1', exam: 'f19d', sec: 'writing', type: 'writing', q: 'Write 10–15 sentences on ONE topic: (1) Your favorite sport and why you like it, OR (2) The last movie you watched and its story.', sample: 'The last movie I watched was an exciting sci-fi adventure. It followed a small team of explorers searching for a new planet. The visual effects were incredible, and the soundtrack kept me on the edge of my seat. I loved how the characters stayed brave and helped each other during hard moments. I definitely recommend it to my friends!' }
+];
+
+// =========================================================================
+// STATE & PERSISTENCE
+// =========================================================================
+const STORAGE_KEY = 'el097_basem_arena_v1';
+let state = {
+  exam: 'all',
+  sec: 'all',
+  search: '',
+  answers: {},    // { qId: { userVal, correct: bool } }
+  writings: {},   // { qId: text }
+  streak: 0,
+  bestStreak: 0,
+  sound: true,
+  mixedIds: null
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+  if (saved) state = { ...state, ...saved, exam: 'all', sec: 'all', search: '', mixedIds: null };
+} catch (e) {}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers: state.answers,
+      writings: state.writings,
+      streak: state.streak,
+      bestStreak: state.bestStreak,
+      sound: state.sound
+    }));
+  } catch (e) {}
+}
+
+// =========================================================================
+// WEB AUDIO FX (No external files)
+// =========================================================================
+let audioCtx = null;
+function beep(type) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    if (type === 'ok') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(840, audioCtx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.22);
+    } else {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(240, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.18);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.2);
+    }
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// =========================================================================
+// TIMER
+// =========================================================================
+let timerSec = 120 * 60;
+let timerInt = null;
+function fmtTime(s) {
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+}
+document.getElementById('timerToggle').addEventListener('click', () => {
+  const btn = document.getElementById('timerToggle');
+  if (timerInt) {
+    clearInterval(timerInt); timerInt = null; btn.textContent = 'Start';
+  } else {
+    btn.textContent = 'Pause';
+    timerInt = setInterval(() => {
+      if (timerSec > 0) {
+        timerSec--;
+        document.getElementById('timerDisplay').textContent = fmtTime(timerSec);
+      } else {
+        clearInterval(timerInt); timerInt = null; btn.textContent = 'Done';
+        showToast('Time is up! Check your mastery score.');
+      }
+    }, 1000);
+  }
+});
+document.getElementById('timerReset').addEventListener('click', () => {
+  clearInterval(timerInt); timerInt = null;
+  timerSec = 120 * 60;
+  document.getElementById('timerDisplay').textContent = fmtTime(timerSec);
+  document.getElementById('timerToggle').textContent = 'Start';
+});
+
+// =========================================================================
+// HEADER CONTROLS
+// =========================================================================
+const soundBtn = document.getElementById('soundToggle');
+function syncSoundBtn() { soundBtn.textContent = state.sound ? '🔊 Sound: On' : '🔇 Sound: Off'; }
+syncSoundBtn();
+soundBtn.addEventListener('click', () => {
+  state.sound = !state.sound;
+  syncSoundBtn();
+  saveState();
+});
+
+document.getElementById('shuffleBtn').addEventListener('click', () => {
+  const gradable = QUESTIONS.filter(q => q.type !== 'writing').map(q => q.id);
+  for (let i = gradable.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [gradable[i], gradable[j]] = [gradable[j], gradable[i]];
+  }
+  state.mixedIds = gradable.slice(0, 20);
+  state.exam = 'all';
+  state.sec = 'all';
+  syncTabs();
+  renderAll();
+  showToast('Quick Mix ready: 20 random exam questions!');
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  state.answers = {};
+  state.writings = {};
+  state.streak = 0;
+  state.bestStreak = 0;
+  state.mixedIds = null;
+  saveState();
+  renderAll();
+  showToast('Progress cleared.');
+});
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  state.search = e.target.value.trim().toLowerCase();
+  renderContent();
+});
+
+document.getElementById('sectionTabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  state.sec = btn.dataset.sec;
+  state.mixedIds = null;
+  syncTabs();
+  renderContent();
+});
+
+function syncTabs() {
+  document.querySelectorAll('#sectionTabs .tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.sec === state.sec);
+  });
+}
+
+// =========================================================================
+// RENDER STATS & EXAM CARDS
+// =========================================================================
+function gradableQuestions(list) {
+  return list.filter(q => q.type !== 'writing');
+}
+
+function renderStats() {
+  const allG = gradableQuestions(QUESTIONS);
+  const solved = allG.filter(q => state.answers[q.id]);
+  const correct = solved.filter(q => state.answers[q.id].correct);
+  const wrong = solved.filter(q => !state.answers[q.id].correct);
+  const mastery = allG.length ? Math.round((correct.length / allG.length) * 100) : 0;
+  const accuracy = solved.length ? Math.round((correct.length / solved.length) * 100) : 0;
+
+  document.getElementById('statMastery').textContent = mastery + '%';
+  document.getElementById('statAnsweredHint').textContent = `${solved.length} of ${allG.length} solved`;
+  document.getElementById('overallBar').style.width = mastery + '%';
+  document.getElementById('statAccuracy').textContent = accuracy + '%';
+  document.getElementById('statScoreHint').textContent = `${correct.length} correct • ${wrong.length} wrong`;
+  document.getElementById('statStreak').textContent = state.streak;
+  document.getElementById('statBestHint').textContent = `Best streak: ${state.bestStreak}`;
+  document.getElementById('statWrong').textContent = wrong.length;
+}
+
+function renderExamGrid() {
+  const grid = document.getElementById('examGrid');
+  grid.innerHTML = EXAMS.map(ex => {
+    const qs = ex.id === 'all' ? gradableQuestions(QUESTIONS) : gradableQuestions(QUESTIONS.filter(q => q.exam === ex.id));
+    const solved = qs.filter(q => state.answers[q.id]).length;
+    const correct = qs.filter(q => state.answers[q.id] && state.answers[q.id].correct).length;
+    const pct = qs.length ? Math.round((correct / qs.length) * 100) : 0;
+    const isAct = state.exam === ex.id && !state.mixedIds;
+    return `
+      <button type="button" class="exam-card ${isAct ? 'active' : ''}" data-exam="${ex.id}">
+        <div class="ec-top">
+          <span class="ec-badge">${ex.code}</span>
+          <span class="ec-count">${solved}/${qs.length} • ${pct}%</span>
+        </div>
+        <div class="ec-name">${ex.title}</div>
+        <div class="ec-meta">${ex.meta}</div>
+        <div class="progress-rail"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </button>
+    `;
+  }).join('');
+  grid.querySelectorAll('.exam-card').forEach(card => {
+    card.addEventListener('click', () => {
+      state.exam = card.dataset.exam;
+      state.mixedIds = null;
+      renderExamGrid();
+      renderContent();
+    });
+  });
+}
+
+// =========================================================================
+// RENDER QUESTIONS
+// =========================================================================
+function getFilteredQuestions() {
+  if (state.mixedIds) {
+    return state.mixedIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  }
+  return QUESTIONS.filter(q => {
+    if (state.exam !== 'all' && q.exam !== state.exam) return false;
+    if (state.sec === 'wrong') {
+      return state.answers[q.id] && !state.answers[q.id].correct;
+    }
+    if (state.sec !== 'all' && q.sec !== state.sec) return false;
+    if (state.search) {
+      const hay = (q.q + ' ' + (q.exp || '') + ' ' + (q.opts ? q.opts.join(' ') : '')).toLowerCase();
+      if (!hay.includes(state.search)) return false;
+    }
+    return true;
+  });
+}
+
+function examCode(id) {
+  const f = EXAMS.find(e => e.id === id);
+  return f ? f.code : id.toUpperCase();
+}
+
+function secLabel(s) {
+  return { reading: 'Reading', vocab: 'Vocabulary', grammar: 'Grammar', writing: 'Writing' }[s] || s;
+}
+
+function recordAnswer(qId, userVal, isCorrect) {
+  state.answers[qId] = { userVal, correct: isCorrect };
+  if (isCorrect) {
+    state.streak++;
+    if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+    beep('ok');
+  } else {
+    state.streak = 0;
+    beep('no');
+  }
+  saveState();
+  renderStats();
+  renderExamGrid();
+}
+
+function renderContent() {
+  const area = document.getElementById('contentArea');
+  const list = getFilteredQuestions();
+  let html = '';
+
+  if (state.mixedIds) {
+    html += `<div class="passage-card" style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div><span class="p-tag">⚡ Quick Mix Mode</span><h3 style="font-size:1rem;margin-top:2px;">20 Random Questions from All 6 Exams</h3></div>
+      <button type="button" class="reveal-btn" id="exitMixBtn">Exit Mix</button>
+    </div>`;
+  }
+
+  // Show reading passage card when browsing a single exam and Reading/All tab
+  if (!state.mixedIds && state.exam !== 'all' && (state.sec === 'all' || state.sec === 'reading') && PASSAGES[state.exam]) {
+    const p = PASSAGES[state.exam];
+    html += `<div class="passage-card">
+      <div class="p-head">
+        <h3>${p.title}</h3>
+        <span class="p-tag">Section 1 • Reading</span>
+      </div>
+      <p>${p.body}</p>
+    </div>`;
+  }
+
+  if (!list.length) {
+    html += `<div class="empty-state">
+      <h3>${state.sec === 'wrong' ? 'Clean slate! No wrong answers 🎉' : 'No matching questions found'}</h3>
+      <p>${state.sec === 'wrong' ? 'Any question you miss will appear right here for fast revision.' : 'Try changing your search keyword or switching exam tabs.'}</p>
+    </div>`;
+    area.innerHTML = html;
+    const ex = document.getElementById('exitMixBtn');
+    if (ex) ex.addEventListener('click', () => { state.mixedIds = null; renderAll(); });
+    return;
+  }
+
+  let lastBank = null;
+  html += `<div class="q-list">`;
+  list.forEach((q, idx) => {
+    const saved = state.answers[q.id];
+    const cardCls = saved ? (saved.correct ? 'correct' : 'wrong') : '';
+    if (q.bank && q.bank !== lastBank && WORD_BANKS[q.bank]) {
+      lastBank = q.bank;
+      html += `<div class="word-bank">
+        <span class="wb-label">Word Bank:</span>
+        ${WORD_BANKS[q.bank].map(w => `<button type="button" class="wb-chip" data-word="${w}">${w}</button>`).join('')}
+      </div>`;
+    } else if (!q.bank) {
+      lastBank = null;
+    }
+
+    html += `<article class="q-card ${cardCls}" data-qid="${q.id}">
+      <div class="q-meta">
+        <div class="q-tags">
+          <span class="q-num">Q${idx + 1}</span>
+          <span class="q-chip">${examCode(q.exam)}</span>
+          <span class="q-chip sec-${q.sec}">${secLabel(q.sec)}</span>
+        </div>
+        ${saved ? `<span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;font-weight:700;color:${saved.correct ? 'var(--emerald)' : 'var(--rose)'}">${saved.correct ? '✓ Correct' : '✕ Review'}</span>` : ''}
+      </div>
+      <div class="q-text">${q.q}</div>`;
+
+    if (q.type === 'mcq') {
+      const letters = ['A', 'B', 'C', 'D'];
+      html += `<div class="opts">` + q.opts.map((opt, oi) => {
+        let cls = '';
+        if (saved) {
+          if (oi === q.ans) cls = 'is-correct';
+          else if (oi === saved.userVal && !saved.correct) cls = 'is-wrong';
+        }
+        return `<button type="button" class="opt ${cls}" data-action="mcq" data-qid="${q.id}" data-val="${oi}">
+          <span class="key">${letters[oi]}</span><span>${opt}</span>
+        </button>`;
+      }).join('') + `</div>`;
+      if (saved) {
+        html += `<div class="feedback show ${saved.correct ? 'ok' : 'no'}"><strong>${saved.correct ? 'Spot on!' : 'Answer: ' + letters[q.ans] + ' (' + q.opts[q.ans] + ')'}</strong> — ${q.exp}</div>`;
+      }
+    } else if (q.type === 'tf') {
+      const tCls = saved ? (q.ans === true ? 'is-correct' : (saved.userVal === true ? 'is-wrong' : '')) : '';
+      const fCls = saved ? (q.ans === false ? 'is-correct' : (saved.userVal === false ? 'is-wrong' : '')) : '';
+      html += `<div class="opts">
+        <button type="button" class="opt ${tCls}" data-action="tf" data-qid="${q.id}" data-val="true"><span class="key">T</span><span>True</span></button>
+        <button type="button" class="opt ${fCls}" data-action="tf" data-qid="${q.id}" data-val="false"><span class="key">F</span><span>False</span></button>
+      </div>`;
+      if (saved) {
+        html += `<div class="feedback show ${saved.correct ? 'ok' : 'no'}"><strong>${saved.correct ? 'Correct!' : 'Correct answer: ' + (q.ans ? 'True' : 'False')}</strong> — ${q.exp}</div>`;
+      }
+    } else if (q.type === 'fill') {
+      const val = saved ? saved.userVal : '';
+      html += `<div class="input-row">
+        <input type="text" class="ans-input" placeholder="Type your answer…" value="${String(val).replace(/"/g,'&quot;')}" data-input="${q.id}">
+        <button type="button" class="check-btn" data-action="fill" data-qid="${q.id}">Check</button>
+        <button type="button" class="reveal-btn" data-action="reveal" data-qid="${q.id}">Show Answer</button>
+      </div>`;
+      if (saved) {
+        html += `<div class="feedback show ${saved.correct ? 'ok' : 'no'}"><strong>${saved.correct ? 'Nice!' : 'Correct answer: ' + q.ans[0]}</strong> — ${q.exp}</div>`;
+      } else {
+        html += `<div class="feedback info" id="rev_${q.id}"><strong>Answer: ${q.ans[0]}</strong> — ${q.exp}</div>`;
+      }
+    } else if (q.type === 'writing') {
+      if (q.timeline) {
+        html += `<table class="timeline-table"><thead><tr><th>Year</th><th>Milestone</th></tr></thead><tbody>` +
+          q.timeline.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('') + `</tbody></table>`;
+      }
+      const txt = state.writings[q.id] || '';
+      const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+      const sents = txt.trim() ? txt.split(/[.!?]+/).filter(x => x.trim().length > 2).length : 0;
+      html += `<textarea class="write-area" data-write="${q.id}" placeholder="Draft your paragraph here (auto-saved)…">${txt}</textarea>
+      <div class="write-stats">
+        <span id="wstat_${q.id}">${words} words • ${sents} sentences</span>
+        <button type="button" class="reveal-btn" data-action="sample" data-qid="${q.id}">Toggle Sample Model Answer</button>
+      </div>
+      <div class="feedback info" id="samp_${q.id}" style="white-space:pre-line;"><strong>Model Paragraph:</strong>\n${q.sample}</div>`;
+    }
+
+    html += `</article>`;
+  });
+  html += `</div>`;
+  area.innerHTML = html;
+
+  const ex = document.getElementById('exitMixBtn');
+  if (ex) ex.addEventListener('click', () => { state.mixedIds = null; renderAll(); });
+
+  // Bind MCQ / TF
+  area.querySelectorAll('[data-action="mcq"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const q = QUESTIONS.find(x => x.id === btn.dataset.qid);
+      const v = Number(btn.dataset.val);
+      recordAnswer(q.id, v, v === q.ans);
+      renderContent();
+    });
+  });
+  area.querySelectorAll('[data-action="tf"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const q = QUESTIONS.find(x => x.id === btn.dataset.qid);
+      const v = btn.dataset.val === 'true';
+      recordAnswer(q.id, v, v === q.ans);
+      renderContent();
+    });
+  });
+
+  // Bind Fill check & Enter key
+  function checkFill(qId) {
+    const q = QUESTIONS.find(x => x.id === qId);
+    const inp = area.querySelector(`[data-input="${qId}"]`);
+    const v = inp.value.trim();
+    if (!v) { showToast('Type an answer first!'); return; }
+    const norm = s => s.toLowerCase().replace(/’/g, "'").replace(/[.!?,]/g, '').trim();
+    const ok = q.ans.some(a => norm(a) === norm(v));
+    recordAnswer(q.id, v, ok);
+    renderContent();
+  }
+  area.querySelectorAll('[data-action="fill"]').forEach(btn => {
+    btn.addEventListener('click', () => checkFill(btn.dataset.qid));
+  });
+  area.querySelectorAll('.ans-input').forEach(inp => {
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') checkFill(inp.dataset.input);
+    });
+  });
+  area.querySelectorAll('[data-action="reveal"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const box = document.getElementById('rev_' + btn.dataset.qid);
+      if (box) box.classList.toggle('show');
+    });
+  });
+
+  // Word bank chips fill into focused or next empty input
+  let lastFocusedInput = null;
+  area.querySelectorAll('.ans-input').forEach(inp => {
+    inp.addEventListener('focus', () => { lastFocusedInput = inp; });
+  });
+  area.querySelectorAll('.wb-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const target = lastFocusedInput || [...area.querySelectorAll('.ans-input')].find(i => !i.value.trim());
+      if (target) {
+        target.value = chip.dataset.word;
+        target.focus();
+      } else {
+        showToast('Copied "' + chip.dataset.word + '"');
+      }
+    });
+  });
+
+  // Bind Writing Studio
+  area.querySelectorAll('.write-area').forEach(ta => {
+    ta.addEventListener('input', () => {
+      const id = ta.dataset.write;
+      state.writings[id] = ta.value;
+      saveState();
+      const words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+      const sents = ta.value.trim() ? ta.value.split(/[.!?]+/).filter(x => x.trim().length > 2).length : 0;
+      const st = document.getElementById('wstat_' + id);
+      if (st) st.textContent = `${words} words • ${sents} sentences`;
+    });
+  });
+  area.querySelectorAll('[data-action="sample"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const box = document.getElementById('samp_' + btn.dataset.qid);
+      if (box) box.classList.toggle('show');
+    });
+  });
+}
+
+function renderAll() {
+  renderStats();
+  renderExamGrid();
+  renderContent();
+}
+renderAll();
+</script>
+</body>
+</html>
